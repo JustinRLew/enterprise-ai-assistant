@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-mode="demo">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Relay | Enterprise access assistant</title>
+<link rel="stylesheet" href="style.css">
+<header><nav>
+<div class="brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#b4ecb5"/><path d="M8 11h16l-5-5M26 23H10l5 5M12 17h10" stroke="#133d38" stroke-width="2.6" fill="none" stroke-linejoin="round"/></svg>Relay</div>
+<span id="mode">Access assistant</span>
+<a href="https://github.com/JustinRLew/enterprise-ai-assistant">Source code</a>
+<button id="reset">Reset demo</button>
+</nav></header>
+<main>
+<section id="login" hidden><h1>Local sign-in</h1><p>Enter the session token printed by the local Relay server.</p>
+<form id="signin"><input type="password" id="token" aria-label="Session token" required autocomplete="off"><button class="primary">Sign in</button></form></section>
+<div id="error" role="alert"></div>
+<div id="workspace" hidden>
+<div class="top"><div><small id="org"></small><h1>Software access</h1></div>
+<label id="profile">Demo identity<select id="identity" aria-label="Demo identity"></select></label><strong id="local" hidden></strong></div>
+<div class="tabs"><button id="chatTab">Assistant</button><button id="requestTab">Requests</button><button id="activityTab">Activity</button></div>
+<div class="grid" id="chat">
+<section class="sheet">
+<div class="bar"><h2>Conversation</h2><button class="link" id="clear">Clear chat</button></div>
+<div id="thread" aria-live="polite"></div>
+<div class="compose">
+<div class="chips" id="chips"></div>
+<form id="ask"><input maxlength="500" id="question" required aria-label="Question" placeholder="Ask about software access or approval…"><button class="primary">Ask →</button></form>
+</div>
+</section>
+<aside><div class="bar"><h2>Policy sources</h2><span class="pill" id="count"></span></div>
+<div id="refs"></div>
+<div class="hint" id="hint"></div></aside>
+</div>
+<section id="list" class="sheet padded" hidden></section>
+</div>
+<footer id="footer"></footer>
+</main>
+<dialog id="modal"><form id="create"><small>REQUEST PREVIEW</small><h2 id="product"></h2>
+<p id="rule"></p>
+<label>Duration in days<input type="number" id="days" min="1" step="1" required></label>
+<label>Business reason<textarea id="reason" rows="3" required minlength="8" maxlength="300" placeholder="What work requires this access?"></textarea></label>
+<p>Saving a draft does not send it to your manager.</p>
+<div class="bar"><button type="button" id="close">Cancel</button><button class="primary">Save draft</button></div></form></dialog>
+<script type="module" src="app.mjs"></script>
+</html>
