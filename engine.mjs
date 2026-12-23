@@ -82,7 +82,7 @@ export async function assist(result,select) {
 }
 
 function visible(ticket,user) {
-  return ticket.org===people[user].org && (ticket.owner===user || people[user].role==='Manager');
+  return ticket.org===people[user].org && (ticket.owner===user || (people[user].role==='Manager' && !['Draft','Cancelled'].includes(ticket.status)));
 }
 export function view(state,user) {
   const catalog=allowed(user);
