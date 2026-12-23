@@ -147,3 +147,10 @@ test('revision checks prevent lost updates during slow model selection',async()=
     assert.equal((await slow).status,409);
   } finally {release();await api.close();}
 });
+test('draft stays private until the owner submits',async()=>{
+  const s=empty();
+  await ask(s); await draft(s);
+  assert.equal(view(s,'jon').tickets.length,0);
+  await execute(s,'maya',{op:'submit',id:s.tickets[0].id});
+  assert.equal(view(s,'jon').tickets.length,1);
+});
